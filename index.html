@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>資格管理アプリ shikakuLog｜有効期限と試験日を通知</title>
-<meta name="description" content="資格管理アプリ shikakuLog。保有資格・勉強中・受験予定をひとつにまとめ、有効期限と試験日を通知でお知らせします。広告なし、データは端末内保存、オフライン対応。iPhone向け無料アプリ。">
+<meta name="description" content="資格管理アプリ shikakuLog。保有資格・勉強中・受験予定をひとつにまとめ、有効期限・試験日・結果発表日を通知でお知らせします。広告なし、データは端末内保存、オフライン対応。iPhone向け無料アプリ。">
 <meta name="apple-itunes-app" content="app-id=6789401366">
 <meta name="google-site-verification" content="PCn8s_ZX-DaPsusx_PL1_Y9izlluMpV4nlW05qO9f1Q">
 <link rel="canonical" href="https://ogilab-apps.github.io/shikakulog/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="shikakuLog">
 <meta property="og:title" content="資格管理アプリ shikakuLog｜有効期限と試験日を通知">
-<meta property="og:description" content="保有資格・勉強中・受験予定をひとつに。更新期限と試験日が近づいたら通知でお知らせします。広告なし・端末内保存。">
+<meta property="og:description" content="保有資格・勉強中・受験予定をひとつに。更新期限・試験日・結果発表日を通知でお知らせします。広告なし・端末内保存。">
 <meta property="og:url" content="https://ogilab-apps.github.io/shikakulog/">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
@@ -206,6 +206,8 @@ p{margin:0}
   opacity:0;transform:scale(.985);transition:opacity .5s ease,transform .5s ease;
 }
 .frame img.on{opacity:1;transform:none}
+/* スマホ幅でだけ、各ステップの下に置く画面 */
+.step-shot{display:none}
 .steps{display:flex;flex-direction:column;gap:0}
 .step{padding:88px 0;border-bottom:1px solid var(--line-2)}
 .step:last-child{border-bottom:0}
@@ -308,13 +310,14 @@ footer{border-top:1px solid var(--line-2);background:var(--ground-2)}
 @media (max-width:900px){
   .nav-links{display:none}
   .hero-in{grid-template-columns:1fr;gap:52px;padding:60px 0 72px}
-  .stack{width:min(300px,72vw)}
-  .stack .back{left:-40px;width:70%}
-  .float{right:-14px;bottom:70px}
-  .tour{grid-template-columns:1fr;gap:8px}
-  .tour-media{position:sticky;top:70px;z-index:2;padding:14px 0;background:var(--ground-2)}
-  .frame{width:min(210px,50vw)}
-  .step{padding:44px 0}
+  /* 固定表示の端末画面は本文に重なるため、スマホ幅では各ステップの下に画面を置く */
+  .tour{grid-template-columns:1fr;gap:0;margin-top:24px}
+  .tour-media{display:none}
+  .step{padding:48px 0}
+  .step-shot{
+    display:block;width:min(250px,66vw);height:auto;margin:30px auto 0;border-radius:26px;
+    border:1px solid var(--line);box-shadow:var(--phone-shadow);
+  }
   .probs,.trust,.plans{grid-template-columns:1fr}
   .fgrid{grid-template-columns:1fr;gap:32px;padding:44px 0 32px}
   .sec{padding:72px 0}
@@ -431,17 +434,19 @@ footer{border-top:1px solid var(--line-2);background:var(--ground-2)}
               <li>一覧にない資格や社内資格は手入力に対応</li>
               <li>ステータスに応じて入力欄が切り替わる</li>
             </ul>
+            <img class="step-shot" src="assets/03-select.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="資格の候補選択画面。ジャンル別に定番資格が並んでいる">
           </div>
 
           <div class="step rv" data-step="1">
             <p class="num">02 ／ 一覧</p>
             <h3>持っている資格が、ひと目で並ぶ</h3>
-            <p>保有・勉強中・受験予定をひとつの一覧で。取得日と有効期限、試験日までの残り日数がカードに出ます。</p>
+            <p>保有・勉強中・受験予定をひとつの一覧で。取得日と有効期限、試験日や結果発表までの残り日数がカードに出ます。</p>
             <ul class="ticks">
               <li>検索・絞り込み・並び替えに対応</li>
               <li>期限が近い資格は色で目立たせる</li>
-              <li>メモに勉強の進み具合を書き添えられる</li>
+              <li>試験のあとは「結果待ち」として、発表までの日数を表示</li>
             </ul>
+            <img class="step-shot" src="assets/02-list.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="資格一覧画面。保有資格と勉強中の資格がカードで並ぶ">
           </div>
 
           <div class="step rv" data-step="2">
@@ -453,28 +458,31 @@ footer{border-top:1px solid var(--line-2);background:var(--ground-2)}
               <li>期限が切れると印が銀色に変わる</li>
               <li>カードの色は資格ごとに6色から選べる<span class="pill">PREMIUM</span></li>
             </ul>
+            <img class="step-shot" src="assets/07-card.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="保有資格の詳細画面。会員証のようなカードと、6色のカードの色の選択肢">
           </div>
 
           <div class="step rv" data-step="3">
             <p class="num">04 ／ 通知</p>
             <h3>忘れる前に、向こうから届く</h3>
-            <p>更新期限と試験日が近づいたら通知でお知らせします。通知の時刻は自由に設定でき、資格ごとにオン・オフも切り替えられます。</p>
+            <p>更新期限と試験日が近づいたら、通知でお知らせします。結果発表日を入れておけば、発表の当日にも届きます。通知の時刻は自由に設定でき、資格ごとにオン・オフも切り替えられます。</p>
             <ul class="ticks">
               <li>事前・前日・当日の3段階でリマインド</li>
               <li>何日前・何時に届くかを資格ごとに選べる<span class="pill">PREMIUM</span></li>
               <li>ロック画面にカウントダウンを常駐<span class="pill">PREMIUM</span></li>
             </ul>
+            <img class="step-shot" src="assets/06-widget.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="ロック画面ウィジェット。試験日までのカウントダウンとメッセージ">
           </div>
 
           <div class="step rv" data-step="4">
             <p class="num">05 ／ 記録</p>
             <h3>試験日と勉強を、同じ日付の上で</h3>
-            <p>カレンダーに試験日・有効期限・学習記録が重なって表示されます。予定と積み重ねを、切り替えずに見られます。</p>
+            <p>カレンダーに試験日・結果発表日・有効期限・学習記録が重なって表示されます。予定と積み重ねを、切り替えずに見られます。</p>
             <ul class="ticks">
-              <li>試験日は橙、期限は赤、学習は緑のドット<span class="pill">PREMIUM</span></li>
+              <li>試験日は橙、結果発表は青、期限は赤、学習は緑のドット<span class="pill">PREMIUM</span></li>
               <li>その日の学習時間をその場で記録</li>
               <li>勉強開始日からの経過日数を自動表示</li>
             </ul>
+            <img class="step-shot" src="assets/04-calendar.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="カレンダー画面。試験日と学習記録がドットで表示されている">
           </div>
 
           <div class="step rv" data-step="5">
@@ -486,6 +494,7 @@ footer{border-top:1px solid var(--line-2);background:var(--ground-2)}
               <li>どの資格に時間を使ったかが分かる</li>
               <li>目にやさしいダークモードにも対応<span class="pill">PREMIUM</span></li>
             </ul>
+            <img class="step-shot" src="assets/05-analytics.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="分析画面。週間の学習時間グラフと資格別の累計時間">
           </div>
         </div>
       </div>
@@ -521,9 +530,9 @@ footer{border-top:1px solid var(--line-2);background:var(--ground-2)}
           <p class="sub">ずっと無料・広告なし</p>
           <ul>
             <li>資格の登録は10件まで</li>
-            <li>更新期限・試験日の通知</li>
+            <li>更新期限・試験日・結果発表の通知</li>
             <li>勉強開始日からの経過日数</li>
-            <li>試験日までのカウントダウン</li>
+            <li>試験日・結果発表までのカウントダウン</li>
             <li>保有資格カードの表示</li>
             <li>データの書き出し・読み込み</li>
           </ul>
@@ -554,9 +563,10 @@ footer{border-top:1px solid var(--line-2);background:var(--ground-2)}
         <h2>気になるところ</h2>
       </div>
       <div class="faq">
-        <details class="rv"><summary>無料でどこまで使えますか？</summary><p>資格を10件まで登録でき、更新期限と試験日の通知、試験日までのカウントダウン、勉強開始日からの経過日数と保有資格カードの表示までを無料でご利用いただけます。無料版にも広告は表示されません。</p></details>
+        <details class="rv"><summary>無料でどこまで使えますか？</summary><p>資格を10件まで登録でき、更新期限・試験日・結果発表日の通知、試験日と結果発表までのカウントダウン、勉強開始日からの経過日数と保有資格カードの表示までを無料でご利用いただけます。無料版にも広告は表示されません。</p></details>
         <details class="rv"><summary>登録したデータはどこに保存されますか？</summary><p>すべて端末内に保存されます。外部のサーバーへ送信することはなく、アカウント登録も不要です。機種変更の際は、設定画面からデータを書き出して新しい端末で読み込んでください。</p></details>
-        <details class="rv"><summary>通知は何日前に届きますか？</summary><p>初期設定では有効期限・試験日の7日前、前日、当日にお知らせします。通知の時刻は自由に変更でき、資格ごとに通知のオン・オフも切り替えられます。プレミアムでは、何日前に知らせるか（2〜365日前）と通知の時刻を資格ごとに指定できます。</p></details>
+        <details class="rv"><summary>通知は何日前に届きますか？</summary><p>初期設定では有効期限・試験日の7日前、前日、当日にお知らせします。結果発表日を登録した資格は、発表の当日にもお知らせします。通知の時刻は自由に変更でき、資格ごとに通知のオン・オフも切り替えられます。プレミアムでは、何日前に知らせるか（2〜365日前）と通知の時刻を資格ごとに指定できます。</p></details>
+        <details class="rv"><summary>試験の結果発表日も管理できますか？</summary><p>できます。試験日のある資格に結果発表日を登録すると、試験のあとは「結果待ち」として発表までの日数を表示し、発表の当日に通知でお知らせします。結果が出たら、保有資格に切り替えて取得日を記録できます。</p></details>
         <details class="rv"><summary>どんな資格に対応していますか？</summary><p>IT・語学・ビジネス・金融・法務・不動産・医療・工業・生活・その他の10ジャンル、180件以上の定番資格をプリセットで用意しています。一覧にない資格や社内資格は手入力で登録できます。</p></details>
         <details class="rv"><summary>解約したらデータは消えますか？</summary><p>消えません。プレミアム限定の機能は使えなくなりますが、登録した資格と学習記録は端末内に残ります。再開すればそのまま続きから使えます。</p></details>
         <details class="rv"><summary>Android版はありますか？</summary><p>現在はiPhone向けのみの提供です。</p></details>
@@ -681,13 +691,14 @@ footer{border-top:1px solid var(--line-2);background:var(--ground-2)}
 </script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"shikakuLog","alternateName":"シカクログ","applicationCategory":"ProductivityApplication","operatingSystem":"iOS 15.1 以降","description":"保有資格・勉強中・受験予定をまとめて管理し、更新期限と試験日を通知する資格管理アプリ。データは端末内に保存され、広告は表示されません。","url":"https://apps.apple.com/jp/app/id6789401366","inLanguage":["ja","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"shikakuLog","alternateName":"シカクログ","applicationCategory":"ProductivityApplication","operatingSystem":"iOS 15.1 以降","description":"保有資格・勉強中・受験予定をまとめて管理し、更新期限・試験日・結果発表日を通知する資格管理アプリ。データは端末内に保存され、広告は表示されません。","url":"https://apps.apple.com/jp/app/id6789401366","inLanguage":["ja","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"無料でどこまで使えますか？","acceptedAnswer":{"@type":"Answer","text":"資格を10件まで登録でき、更新期限と試験日の通知、試験日までのカウントダウン、勉強開始日からの経過日数と保有資格カードの表示までを無料でご利用いただけます。無料版にも広告は表示されません。"}},
+{"@type":"Question","name":"無料でどこまで使えますか？","acceptedAnswer":{"@type":"Answer","text":"資格を10件まで登録でき、更新期限・試験日・結果発表日の通知、試験日と結果発表までのカウントダウン、勉強開始日からの経過日数と保有資格カードの表示までを無料でご利用いただけます。無料版にも広告は表示されません。"}},
 {"@type":"Question","name":"登録したデータはどこに保存されますか？","acceptedAnswer":{"@type":"Answer","text":"すべて端末内に保存されます。外部のサーバーへ送信することはなく、アカウント登録も不要です。機種変更の際は、設定画面からデータを書き出して新しい端末で読み込んでください。"}},
-{"@type":"Question","name":"通知は何日前に届きますか？","acceptedAnswer":{"@type":"Answer","text":"初期設定では有効期限・試験日の7日前、前日、当日にお知らせします。通知の時刻は自由に変更でき、資格ごとに通知のオン・オフも切り替えられます。プレミアムでは、何日前に知らせるか（2〜365日前）と通知の時刻を資格ごとに指定できます。"}},
+{"@type":"Question","name":"通知は何日前に届きますか？","acceptedAnswer":{"@type":"Answer","text":"初期設定では有効期限・試験日の7日前、前日、当日にお知らせします。結果発表日を登録した資格は、発表の当日にもお知らせします。通知の時刻は自由に変更でき、資格ごとに通知のオン・オフも切り替えられます。プレミアムでは、何日前に知らせるか（2〜365日前）と通知の時刻を資格ごとに指定できます。"}},
+{"@type":"Question","name":"試験の結果発表日も管理できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。試験日のある資格に結果発表日を登録すると、試験のあとは「結果待ち」として発表までの日数を表示し、発表の当日に通知でお知らせします。結果が出たら、保有資格に切り替えて取得日を記録できます。"}},
 {"@type":"Question","name":"どんな資格に対応していますか？","acceptedAnswer":{"@type":"Answer","text":"IT・語学・ビジネス・金融・法務・不動産・医療・工業・生活・その他の10ジャンル、180件以上の定番資格をプリセットで用意しています。一覧にない資格や社内資格は手入力で登録できます。"}},
 {"@type":"Question","name":"解約したらデータは消えますか？","acceptedAnswer":{"@type":"Answer","text":"消えません。プレミアム限定の機能は使えなくなりますが、登録した資格と学習記録は端末内に残ります。再開すればそのまま続きから使えます。"}},
 {"@type":"Question","name":"Android版はありますか？","acceptedAnswer":{"@type":"Answer","text":"現在はiPhone向けのみの提供です。"}}]}
